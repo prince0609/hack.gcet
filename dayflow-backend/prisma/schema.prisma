@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  employeeId   String   @unique @map("employee_id")
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         Role     @default(EMPLOYEE)
+  isVerified   Boolean  @default(false) @map("is_verified")
+  verificationToken String? @map("verification_token")
+  resetPasswordToken String? @map("reset_password_token")
+  resetPasswordExpires DateTime? @map("reset_password_expires")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  profile      Profile?
+  salary       Salary?
+  attendances  Attendance[]
+  leaves       Leave[]
+  approvedLeaves Leave[] @relation("ApprovedBy")
+
+  @@map("users")
+  @@index([email])
+  @@index([employeeId])
+  @@index([role])
+}
+
+model Profile {
+  id              String   @id @default(cuid())
+  userId          String   @unique @map("user_id")
+  firstName       String   @map("first_name")
+  lastName        String?  @map("last_name")
+  phone           String?
+  address         String?
+  department      String?
+  designation     String?
+  dateOfJoining   DateTime? @map("date_of_joining")
+  profilePicture  String?  @map("profile_picture")
+  documents       Json?    // [{name: "Aadhaar", url: "..."}]
+  reportingManagerId String? @map("reporting_manager_id")
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+model Salary {
+  id           String   @id @default(cuid())
+  userId       String   @unique @map("user_id")
+  basicSalary  Float    @map("basic_salary")
+  hra          Float?
+  allowances   Json     // {transport: 5000, medical: 2000, total: 7000}
+  deductions   Json     // {pf: 1200, tax: 500, total: 1700}
+  netSalary    Float?   @map("net_salary")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("salaries")
+}
+
+model Attendance {
+  id            String   @id @default(cuid())
+  userId        String   @map("user_id")
+  date          DateTime @db.Date
+  checkinTime   DateTime? @map("checkin_time")
+  checkoutTime  DateTime? @map("checkout_time")
+  status        AttendanceStatus @default(ABSENT)
+  totalHours    Float?   @map("total_hours")
+  remarks       String?
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@map("attendances")
+  @@index([userId, date])
+  @@index([date])
+}
+
+model Leave {
+  id            String         @id @default(cuid())
+  userId        String         @map("user_id")
+  type          LeaveType
+  startDate     DateTime       @db.Date @map("start_date")
+  endDate       DateTime       @db.Date @map("end_date")
+  remarks       String?
+  status        LeaveStatus   @default(PENDING)
+  adminComments String?       @map("admin_comments")
+  approvedById  String?       @map("approved_by_id")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  approvedBy    User?         @relation("ApprovedBy", fields: [approvedById], references: [id])
+
+  @@map("leaves")
+  @@index([userId])
+  @@index([status])
+  @@index([startDate])
+}
+
+enum Role {
+  EMPLOYEE
+  HR
+  ADMIN
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  HALF_DAY
+  LEAVE
+}
+
+enum LeaveType {
+  PAID
+  SICK
+  UNPAID
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+

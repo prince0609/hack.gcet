@@ -1,0 +1,139 @@
+# =========================
+# Node.js & Package Management
+# =========================
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# =========================
+# Environment Variables
+# =========================
+.env
+.env.*
+!.env.example
+!.env.local.example
+
+# =========================
+# Build & Distribution
+# =========================
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# =========================
+# Vite & Frontend
+# =========================
+.vite/
+
+# =========================
+# Testing & Coverage
+# =========================
+coverage/
+.nyc_output/
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+lerna-debug.log*
+
+# =========================
+# Runtime Data
+# =========================
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# =========================
+# Database
+# =========================
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+prisma/*.db
+prisma/*.sqlite
+
+# =========================
+# OS Files
+# =========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# =========================
+# IDE / Editor
+# =========================
+.vscode/
+.idea/
+*.code-workspace
+.swp
+.swo
+*~
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.iml
+*.iws
+*.ipr
+*.swc
+*.swm
+.git/
+.hg/
+.vs/
+.vst/
+.vscode-test/
+.eslintcache
+.stylelintcache
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+.fusebox/
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_esm/
+.rts2_cache_umd/
+.cache/
+.turbo/
+.parcel-cache/
+.cache
+.eslintcache
+.node_repl_history
+
+# =========================
+# Temporary Files
+# =========================
+tmp/
+temp/
+*.tmp
+*.bak
+*.backup
+
+# =========================
+# OS & System Files
+# =========================
+.vagrant/
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# =========================
+# Debug
+# =========================
+.debuginfo
+.debug
